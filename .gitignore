@@ -1,0 +1,35 @@
+
+---
+
+# 🛑 **.gitignore para PyCharm + Python**
+(LISTO para copiar tal cual)
+
+```gitignore
+# --> Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# --> PyCharm
+.idea/
+*.iml
+
+# Byte-compiled / cache
+cache/
+*.log
+
+# --> OS files
+.DS_Store
+Thumbs.db
+
+# --> Entornos / dependencias
+*.sqlite3
