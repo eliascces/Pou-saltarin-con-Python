@@ -1,13 +1,12 @@
 from dataclasses import dataclass, field
 
-from .config import FLOOR, START_X, BODY_HEIGHT
+from .player import Player
 
 
 @dataclass
 class Game:
     seed: int
-    x: float = START_X
-    y: float = FLOOR - BODY_HEIGHT
+    player: Player = field(default_factory=Player)
     distance: int = 0
     shards: int = 0
     camera: float = 0.0
