@@ -1,8 +1,17 @@
+from enum import Enum
+
 import pygame
 
 from .config import WIDTH, HEIGHT
 from .draw import play
 from .game import Game
+
+
+class Screen(Enum):
+    START = "inicio"
+    PLAY = "partida"
+    PAUSE = "pausa"
+    RESULT = "resultados"
 
 
 def run():
@@ -12,16 +21,23 @@ def run():
         pygame.display.set_caption("Brinco Mineral")
         clock = pygame.time.Clock()
         game = Game(1)
+        scene = Screen.START
         live = True
         while live:
             seconds = clock.tick(60) / 1000
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     live = False
+                if event.type == pygame.KEYDOWN and event.key == pygame.K_RETURN:
+                    scene = Screen.PLAY
             keys = pygame.key.get_pressed()
             direction = int(keys[pygame.K_RIGHT]) - int(keys[pygame.K_LEFT])
-            game.advance(direction, bool(keys[pygame.K_SPACE]), bool(keys[pygame.K_SPACE]), seconds)
+            if scene is Screen.PLAY:
+                game.advance(direction, bool(keys[pygame.K_SPACE]), bool(keys[pygame.K_SPACE]), seconds)
             play(screen, game)
+            if scene is Screen.START:
+                font = pygame.font.Font(None, 42)
+                screen.blit(font.render("Brinco Mineral · Enter para jugar", True, "#f6ead4"), (48, 64))
             pygame.display.flip()
     finally:
         pygame.quit()

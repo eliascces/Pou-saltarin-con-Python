@@ -1,5 +1,5 @@
-from runpy import run_module
+from brinco.app import run
 
 
 if __name__ == "__main__":
-    run_module("brinco.legacy", run_name="__main__")
+    run()
