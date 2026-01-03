@@ -18,3 +18,6 @@ class Game:
     def advance(self, direction, jump, held, seconds):
         self.elapsed += seconds
         self.player.x = max(0, self.player.x + direction * 210 * seconds)
+
+def new_game(seed):
+    return Game(seed)

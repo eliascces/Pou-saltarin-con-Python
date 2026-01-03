@@ -4,7 +4,7 @@ import pygame
 
 from .config import WIDTH, HEIGHT
 from .draw import play
-from .game import Game
+from .game import new_game
 
 
 class Screen(Enum):
@@ -20,7 +20,7 @@ def run():
         screen = pygame.display.set_mode((WIDTH, HEIGHT))
         pygame.display.set_caption("Brinco Mineral")
         clock = pygame.time.Clock()
-        game = Game(1)
+        game = new_game(1)
         scene = Screen.START
         live = True
         while live:
@@ -29,7 +29,9 @@ def run():
                 if event.type == pygame.QUIT:
                     live = False
                 if event.type == pygame.KEYDOWN and event.key == pygame.K_RETURN:
-                    scene = Screen.PLAY
+                    if scene in (Screen.START, Screen.RESULT):
+                        game = new_game(1)
+                        scene = Screen.PLAY
             keys = pygame.key.get_pressed()
             direction = int(keys[pygame.K_RIGHT]) - int(keys[pygame.K_LEFT])
             if scene is Screen.PLAY:
