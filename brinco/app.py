@@ -2,7 +2,7 @@ from enum import Enum
 
 import pygame
 
-from .config import WIDTH, HEIGHT
+from .config import HEIGHT, STEP, WIDTH
 from .draw import play
 from .game import new_game
 
@@ -23,6 +23,7 @@ def run():
         game = new_game(1)
         scene = Screen.START
         live = True
+        remainder = 0.0
         while live:
             seconds = clock.tick(60) / 1000
             for event in pygame.event.get():
@@ -35,7 +36,10 @@ def run():
             keys = pygame.key.get_pressed()
             direction = int(keys[pygame.K_RIGHT]) - int(keys[pygame.K_LEFT])
             if scene is Screen.PLAY:
-                game.advance(direction, bool(keys[pygame.K_SPACE]), bool(keys[pygame.K_SPACE]), seconds)
+                remainder += seconds
+                while remainder >= STEP:
+                    game.advance(direction, bool(keys[pygame.K_SPACE]), bool(keys[pygame.K_SPACE]), STEP)
+                    remainder -= STEP
             play(screen, game)
             if scene is Screen.START:
                 font = pygame.font.Font(None, 42)
