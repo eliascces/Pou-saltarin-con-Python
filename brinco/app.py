@@ -2,7 +2,7 @@ from enum import Enum
 
 import pygame
 
-from .config import HEIGHT, STEP, WIDTH
+from .config import HEIGHT, MAX_FRAME, STEP, WIDTH
 from .draw import play
 from .game import new_game
 
@@ -25,7 +25,7 @@ def run():
         live = True
         remainder = 0.0
         while live:
-            seconds = clock.tick(60) / 1000
+            seconds = min(clock.tick(60) / 1000, MAX_FRAME)
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     live = False
