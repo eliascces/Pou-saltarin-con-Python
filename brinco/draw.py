@@ -9,4 +9,5 @@ def play(surface, game):
         if platform.x < game.camera + WIDTH and platform.right > game.camera:
             pygame.draw.rect(surface, "#47625e", (platform.x - game.camera, platform.y, platform.width, platform.height))
     p = game.player
-    pygame.draw.rect(surface, "#f2d778", (p.x - game.camera, p.y, p.width, p.height))
+    x, y, width, height = p.drawing_box()
+    pygame.draw.rect(surface, "#f2d778", (x - round(game.camera), y, width, height))

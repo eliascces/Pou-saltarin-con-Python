@@ -12,3 +12,6 @@ class Player:
     facing: int = 1
     width: int = BODY_WIDTH
     height: int = BODY_HEIGHT
+
+    def drawing_box(self):
+        return round(self.x), round(self.y), self.width, self.height
