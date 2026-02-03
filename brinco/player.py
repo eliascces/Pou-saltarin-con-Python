@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from .config import BODY_HEIGHT, BODY_WIDTH, FLOOR, START_X
+from .config import BODY_HEIGHT, BODY_WIDTH, FLOOR, RUN_SPEED, START_X
 
 
 @dataclass
@@ -15,3 +15,7 @@ class Player:
 
     def drawing_box(self):
         return round(self.x), round(self.y), self.width, self.height
+
+    def steer(self, direction, seconds):
+        self.facing = direction or self.facing
+        self.x = max(0, self.x + direction * RUN_SPEED * seconds)
