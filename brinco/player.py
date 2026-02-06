@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from .config import BODY_HEIGHT, BODY_WIDTH, FLOOR, RUN_SPEED, START_X
+from .config import BODY_HEIGHT, BODY_WIDTH, FLOOR, RUN_ACCEL, RUN_SPEED, START_X
 
 
 @dataclass
@@ -18,4 +18,8 @@ class Player:
 
     def steer(self, direction, seconds):
         self.facing = direction or self.facing
-        self.x = max(0, self.x + direction * RUN_SPEED * seconds)
+        target = direction * RUN_SPEED
+        difference = target - self.vx
+        limit = RUN_ACCEL * seconds
+        self.vx += max(-limit, min(limit, difference))
+        self.x = max(0, self.x + self.vx * seconds)
