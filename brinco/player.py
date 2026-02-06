@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from .config import BODY_HEIGHT, BODY_WIDTH, FLOOR, RUN_ACCEL, RUN_SPEED, START_X
+from .config import AIR_ACCEL, BODY_HEIGHT, BODY_WIDTH, FLOOR, GROUND_BRAKE, RUN_ACCEL, RUN_SPEED, START_X
 
 
 @dataclass
@@ -20,6 +20,9 @@ class Player:
         self.facing = direction or self.facing
         target = direction * RUN_SPEED
         difference = target - self.vx
-        limit = RUN_ACCEL * seconds
+        acceleration = AIR_ACCEL
+        if self.grounded:
+            acceleration = RUN_ACCEL if direction else GROUND_BRAKE
+        limit = acceleration * seconds
         self.vx += max(-limit, min(limit, difference))
         self.x = max(0, self.x + self.vx * seconds)
