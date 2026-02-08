@@ -1,5 +1,8 @@
 from dataclasses import dataclass
-from .config import AIR_ACCEL, BODY_HEIGHT, BODY_WIDTH, FLOOR, GROUND_BRAKE, RUN_ACCEL, RUN_SPEED, START_X
+from .config import (
+    AIR_ACCEL, BODY_HEIGHT, BODY_WIDTH, FLOOR, GRAVITY, GROUND_BRAKE,
+    JUMP_SPEED, RUN_ACCEL, RUN_SPEED, START_X, TERMINAL_SPEED,
+)
 
 
 @dataclass
@@ -26,3 +29,10 @@ class Player:
         limit = acceleration * seconds
         self.vx += max(-limit, min(limit, difference))
         self.x = max(0, self.x + self.vx * seconds)
+
+    def vertical(self, jump, held, seconds, platforms):
+        if jump and self.grounded:
+            self.vy = -JUMP_SPEED
+            self.grounded = False
+        self.vy = min(TERMINAL_SPEED, self.vy + GRAVITY * seconds)
+        self.y += self.vy * seconds
