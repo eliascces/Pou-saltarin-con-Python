@@ -24,6 +24,7 @@ def run():
         scene = Screen.START
         live = True
         remainder = 0.0
+        queued_jump = False
         while live:
             seconds = min(clock.tick(60) / 1000, MAX_FRAME)
             for event in pygame.event.get():
@@ -33,12 +34,15 @@ def run():
                     if scene in (Screen.START, Screen.RESULT):
                         game = new_game(1)
                         scene = Screen.PLAY
+                if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE and scene is Screen.PLAY:
+                    queued_jump = True
             keys = pygame.key.get_pressed()
             direction = int(keys[pygame.K_RIGHT]) - int(keys[pygame.K_LEFT])
             if scene is Screen.PLAY:
                 remainder += seconds
                 while remainder >= STEP:
-                    game.advance(direction, bool(keys[pygame.K_SPACE]), bool(keys[pygame.K_SPACE]), STEP)
+                    game.advance(direction, queued_jump, bool(keys[pygame.K_SPACE]), STEP)
+                    queued_jump = False
                     remainder -= STEP
             play(screen, game)
             if scene is Screen.START:
