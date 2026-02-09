@@ -19,7 +19,7 @@ class Player:
     def drawing_box(self):
         return round(self.x), round(self.y), self.width, self.height
 
-    def steer(self, direction, seconds):
+    def steer(self, direction, seconds, platforms):
         self.facing = direction or self.facing
         target = direction * RUN_SPEED
         difference = target - self.vx
@@ -28,7 +28,15 @@ class Player:
             acceleration = RUN_ACCEL if direction else GROUND_BRAKE
         limit = acceleration * seconds
         self.vx += max(-limit, min(limit, difference))
+        prior = self.x
         self.x = max(0, self.x + self.vx * seconds)
+        for tile in platforms:
+            if not (self.y < tile.y + tile.height and self.y + self.height > tile.y):
+                continue
+            if prior + self.width <= tile.x < self.x + self.width:
+                self.x, self.vx = tile.x - self.width, 0.0
+            elif self.x < tile.right <= prior:
+                self.x, self.vx = tile.right, 0.0
 
     def vertical(self, jump, held, seconds, platforms):
         if jump and self.grounded:
@@ -47,3 +55,13 @@ class Player:
                 self.y = min(tile.y for tile in contacts) - self.height
                 self.vy = 0.0
                 self.grounded = True
+
+        else:
+            ceiling = [
+                tile.y + tile.height for tile in platforms
+                if self.x < tile.right and self.x + self.width > tile.x
+                and self.y <= tile.y + tile.height <= previous
+            ]
+            if ceiling:
+                self.y = max(ceiling)
+                self.vy = 0.0

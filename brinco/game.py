@@ -17,7 +17,7 @@ class Game:
 
     def advance(self, direction, jump, held, seconds):
         self.elapsed += seconds
-        self.player.steer(direction, seconds)
+        self.player.steer(direction, seconds, self.world.platforms)
         self.player.vertical(jump, held, seconds, self.world.platforms)
 
 def new_game(seed):
