@@ -35,4 +35,15 @@ class Player:
             self.vy = -JUMP_SPEED
             self.grounded = False
         self.vy = min(TERMINAL_SPEED, self.vy + GRAVITY * seconds)
+        previous = self.y
         self.y += self.vy * seconds
+        if self.vy >= 0:
+            contacts = [
+                tile for tile in platforms
+                if self.x < tile.right and self.x + self.width > tile.x
+                and previous + self.height <= tile.y + 1e-6 <= self.y + self.height + 1e-6
+            ]
+            if contacts:
+                self.y = min(tile.y for tile in contacts) - self.height
+                self.vy = 0.0
+                self.grounded = True
