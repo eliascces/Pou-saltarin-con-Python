@@ -43,6 +43,7 @@ class Player:
             self.vy = -JUMP_SPEED
             self.grounded = False
         self.vy = min(TERMINAL_SPEED, self.vy + GRAVITY * seconds)
+        self.grounded = False
         previous = self.y
         self.y += self.vy * seconds
         if self.vy >= 0:
