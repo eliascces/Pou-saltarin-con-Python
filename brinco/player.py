@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from .config import (
     AIR_ACCEL, BODY_HEIGHT, BODY_WIDTH, EDGE_GRACE, FLOOR, GRAVITY, GROUND_BRAKE,
-    JUMP_SPEED, RUN_ACCEL, RUN_SPEED, START_X, TERMINAL_SPEED,
+    JUMP_BUFFER, JUMP_SPEED, RUN_ACCEL, RUN_SPEED, START_X, TERMINAL_SPEED,
 )
 
 
@@ -14,6 +14,7 @@ class Player:
     grounded: bool = True
     facing: int = 1
     edge_grace: float = EDGE_GRACE
+    buffered: float = 0.0
     width: int = BODY_WIDTH
     height: int = BODY_HEIGHT
 
@@ -41,7 +42,9 @@ class Player:
 
     def vertical(self, jump, held, seconds, platforms):
         self.edge_grace = EDGE_GRACE if self.grounded else max(0.0, self.edge_grace - seconds)
-        if jump and self.edge_grace > 0:
+        self.buffered = JUMP_BUFFER if jump else max(0.0, self.buffered - seconds)
+        if self.buffered > 0 and self.edge_grace > 0:
+            self.buffered = 0.0
             self.edge_grace = 0.0
             self.vy = -JUMP_SPEED
             self.grounded = False
