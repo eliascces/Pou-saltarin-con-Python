@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 
+from .config import FALL_LIMIT
 from .player import Player
 from .world import World
 
@@ -19,6 +20,8 @@ class Game:
         self.elapsed += seconds
         self.player.steer(direction, seconds, self.world.platforms)
         self.player.vertical(jump, held, seconds, self.world.platforms)
+        if self.player.y > FALL_LIMIT:
+            self.reason = "fall"
 
 def new_game(seed):
     return Game(seed)

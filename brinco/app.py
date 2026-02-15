@@ -44,6 +44,10 @@ def run():
                     game.advance(direction, queued_jump, bool(keys[pygame.K_SPACE]), STEP)
                     queued_jump = False
                     remainder -= STEP
+                    if game.reason:
+                        scene = Screen.RESULT
+                        remainder = 0.0
+                        break
             play(screen, game)
             if scene is Screen.START:
                 font = pygame.font.Font(None, 42)
