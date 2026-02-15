@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from .config import (
     AIR_ACCEL, BODY_HEIGHT, BODY_WIDTH, EDGE_GRACE, FLOOR, GRAVITY, GROUND_BRAKE,
-    JUMP_BUFFER, JUMP_SPEED, RUN_ACCEL, RUN_SPEED, START_X, TERMINAL_SPEED,
+    JUMP_BUFFER, JUMP_CUT, JUMP_SPEED, RUN_ACCEL, RUN_SPEED, START_X, TERMINAL_SPEED,
 )
 
 
@@ -48,6 +48,8 @@ class Player:
             self.edge_grace = 0.0
             self.vy = -JUMP_SPEED
             self.grounded = False
+        if not held and self.vy < -JUMP_SPEED * JUMP_CUT:
+            self.vy = -JUMP_SPEED * JUMP_CUT
         self.vy = min(TERMINAL_SPEED, self.vy + GRAVITY * seconds)
         self.grounded = False
         previous = self.y
