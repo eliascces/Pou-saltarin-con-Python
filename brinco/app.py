@@ -4,7 +4,7 @@ import pygame
 
 from .config import HEIGHT, MAX_FRAME, STEP, WIDTH
 from .draw import play
-from .game import new_game
+from .game import END_LABELS, new_game
 
 
 class Screen(Enum):
@@ -52,6 +52,9 @@ def run():
             if scene is Screen.START:
                 font = pygame.font.Font(None, 42)
                 screen.blit(font.render("Brinco Mineral · Enter para jugar", True, "#f6ead4"), (48, 64))
+            if scene is Screen.RESULT:
+                font = pygame.font.Font(None, 42)
+                screen.blit(font.render(END_LABELS[game.reason], True, "#f6ead4"), (48, 62))
             pygame.display.flip()
     finally:
         pygame.quit()

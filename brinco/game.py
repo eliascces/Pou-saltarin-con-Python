@@ -25,3 +25,8 @@ class Game:
 
 def new_game(seed):
     return Game(seed)
+
+END_LABELS = {
+    "fall": "Caíste fuera del sendero.",
+    "hazard": "Tropezaste con un peligro.",
+}
