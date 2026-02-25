@@ -15,3 +15,10 @@ class LifecycleTest(unittest.TestCase):
         self.assertNotEqual(first.player.x, second.player.x)
         self.assertTrue(second.world.platforms)
         self.assertEqual(second.shards, 0)
+
+    def test_fall_finishes_the_run(self):
+        from brinco.config import FALL_LIMIT, STEP
+        run = new_game(7)
+        run.player.y = FALL_LIMIT + 1
+        run.advance(0, False, False, STEP)
+        self.assertEqual(run.reason, "fall")

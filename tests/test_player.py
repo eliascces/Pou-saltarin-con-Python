@@ -24,3 +24,15 @@ class CollisionTest(unittest.TestCase):
         p.vertical(False, True, STEP, [Platform(0, 140, 200)])
         self.assertEqual(p.y, 245)
         self.assertEqual(p.vy, 0)
+
+    def test_a_released_jump_is_shorter(self):
+        def rise(hold):
+            p = Player()
+            start = p.y
+            p.vertical(True, True, STEP, [])
+            lower = p.y
+            for _ in range(60):
+                p.vertical(False, hold, STEP, [])
+                lower = min(lower, p.y)
+            return start - lower
+        self.assertGreater(rise(True), rise(False) + 45)
