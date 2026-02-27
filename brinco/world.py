@@ -18,9 +18,9 @@ class Platform:
 @dataclass
 class World:
     platforms: list[Platform] = field(default_factory=lambda: [
-        Platform(0, FLOOR, 365),
-        Platform(445, FLOOR - 36, 240),
-        Platform(770, FLOOR - 12, 270),
+        Platform(0, FLOOR, 395),
+        Platform(475, FLOOR - 28, 256),
+        Platform(825, FLOOR - 8, 250),
     ])
     crystals: list = field(default_factory=list)
     hazards: list = field(default_factory=list)
