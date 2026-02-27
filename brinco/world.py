@@ -1,6 +1,7 @@
 from dataclasses import dataclass, field
+from math import sqrt
 
-from .config import FLOOR
+from .config import FLOOR, GRAVITY, JUMP_SPEED, RUN_SPEED
 
 
 @dataclass(frozen=True)
@@ -33,3 +34,9 @@ class Span:
 
     def after(self, tile):
         return Platform(tile.right + self.gap, max(325, min(530, tile.y - self.rise)), self.width)
+
+def landing_reach(rise):
+    discriminant = JUMP_SPEED ** 2 - 2 * GRAVITY * rise
+    if discriminant < 0:
+        return 0.0
+    return RUN_SPEED * (JUMP_SPEED + sqrt(discriminant)) / GRAVITY
