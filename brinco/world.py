@@ -40,3 +40,8 @@ def landing_reach(rise):
     if discriminant < 0:
         return 0.0
     return RUN_SPEED * (JUMP_SPEED + sqrt(discriminant)) / GRAVITY
+
+def reachable(origin, destination):
+    gap = destination.x - origin.right
+    rise = origin.y - destination.y
+    return 58 <= gap <= landing_reach(rise) - 31 and destination.width >= 140
