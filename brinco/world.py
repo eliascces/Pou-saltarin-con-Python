@@ -52,3 +52,8 @@ def difficulty(index):
     if index < 15:
         return 1
     return 2
+
+BEGINNER = (
+    Span(87, -21, 266), Span(98, 17, 247), Span(95, 35, 285),
+    Span(82, -34, 250),
+)
