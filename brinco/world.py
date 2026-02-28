@@ -45,3 +45,10 @@ def reachable(origin, destination):
     gap = destination.x - origin.right
     rise = origin.y - destination.y
     return 58 <= gap <= landing_reach(rise) - 31 and destination.width >= 140
+
+def difficulty(index):
+    if index < 5:
+        return 0
+    if index < 15:
+        return 1
+    return 2
