@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 from math import sqrt
+from random import Random
 
 from .config import FLOOR, GRAVITY, JUMP_SPEED, RUN_SPEED
 
@@ -18,6 +19,9 @@ class Platform:
 
 @dataclass
 class World:
+    seed: int = 0
+    index: int = 0
+    random: Random = field(init=False, compare=False, repr=False)
     platforms: list[Platform] = field(default_factory=lambda: [
         Platform(0, FLOOR, 395),
         Platform(475, FLOOR - 28, 256),
@@ -25,6 +29,9 @@ class World:
     ])
     crystals: list = field(default_factory=list)
     hazards: list = field(default_factory=list)
+
+    def __post_init__(self):
+        self.random = Random(self.seed)
 
 @dataclass(frozen=True)
 class Span:

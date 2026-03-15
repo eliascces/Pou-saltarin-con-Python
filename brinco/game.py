@@ -24,7 +24,7 @@ class Game:
             self.reason = "fall"
 
 def new_game(seed):
-    return Game(seed)
+    return Game(seed, world=World(seed))
 
 END_LABELS = {
     "fall": "Caíste fuera del sendero.",
