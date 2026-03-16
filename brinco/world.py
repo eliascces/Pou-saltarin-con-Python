@@ -33,6 +33,16 @@ class World:
     def __post_init__(self):
         self.random = Random(self.seed)
 
+    def append_one(self):
+        patterns = (BEGINNER, INTERMEDIATE, ADVANCED)[difficulty(self.index)]
+        origin = self.platforms[-1]
+        candidates = [tile for part in patterns if reachable(origin, tile := part.after(origin))]
+        if not candidates:
+            return False
+        self.platforms.append(self.random.choice(candidates))
+        self.index += 1
+        return True
+
 @dataclass(frozen=True)
 class Span:
     gap: int
