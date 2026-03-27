@@ -43,6 +43,10 @@ class World:
         self.index += 1
         return True
 
+    def cover(self, right):
+        while self.platforms[-1].right < right and self.append_one():
+            pass
+
 @dataclass(frozen=True)
 class Span:
     gap: int
