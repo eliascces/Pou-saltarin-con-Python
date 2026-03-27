@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 
-from .config import FALL_LIMIT, WIDTH
+from .config import BACKTRACK, FALL_LIMIT, WIDTH
 from .player import Player
 from .world import World
 
@@ -15,11 +15,14 @@ class Game:
     camera: float = 0.0
     reason: str | None = None
     elapsed: float = 0.0
+    furthest: float = 0.0
 
     def advance(self, direction, jump, held, seconds):
         self.elapsed += seconds
         self.world.cover(max(self.camera, self.player.x) + WIDTH + 240)
         self.player.steer(direction, seconds, self.world.platforms)
+        self.furthest = max(self.furthest, self.player.x)
+        self.player.x = max(self.player.x, self.furthest - BACKTRACK)
         self.player.vertical(jump, held, seconds, self.world.platforms)
         if self.player.y > FALL_LIMIT:
             self.reason = "fall"
