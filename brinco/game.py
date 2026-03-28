@@ -23,6 +23,7 @@ class Game:
         self.player.steer(direction, seconds, self.world.platforms)
         self.furthest = max(self.furthest, self.player.x)
         self.player.x = max(self.player.x, self.furthest - BACKTRACK)
+        self.world.trim(self.furthest - BACKTRACK - 250)
         self.player.vertical(jump, held, seconds, self.world.platforms)
         if self.player.y > FALL_LIMIT:
             self.reason = "fall"

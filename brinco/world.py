@@ -43,6 +43,9 @@ class World:
         self.index += 1
         return True
 
+    def trim(self, left):
+        self.platforms = [tile for tile in self.platforms if tile.right >= left]
+
     def cover(self, right):
         while self.platforms[-1].right < right and self.append_one():
             pass
