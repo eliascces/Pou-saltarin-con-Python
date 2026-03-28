@@ -37,9 +37,8 @@ class World:
         patterns = (BEGINNER, INTERMEDIATE, ADVANCED)[difficulty(self.index)]
         origin = self.platforms[-1]
         candidates = [tile for part in patterns if reachable(origin, tile := part.after(origin))]
-        if not candidates:
-            return False
-        self.platforms.append(self.random.choice(candidates))
+        target = self.random.choice(candidates) if candidates else Span(79, 0, 264).after(origin)
+        self.platforms.append(target)
         self.index += 1
         return True
 
