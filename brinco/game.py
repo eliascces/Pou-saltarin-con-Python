@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 
+from .camera import follow
 from .config import BACKTRACK, FALL_LIMIT, WIDTH
 from .player import Player
 from .world import World
@@ -25,6 +26,7 @@ class Game:
         self.player.x = max(self.player.x, self.furthest - BACKTRACK)
         self.world.trim(self.furthest - BACKTRACK - 250)
         self.player.vertical(jump, held, seconds, self.world.platforms)
+        self.camera = follow(self.camera, self.player.x - 286, seconds)
         if self.player.y > FALL_LIMIT:
             self.reason = "fall"
 

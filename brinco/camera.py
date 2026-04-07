@@ -1,0 +1,5 @@
+from math import exp
+
+
+def follow(current, target, seconds):
+    return current + (target - current) * (1 - exp(-6.2 * seconds))
