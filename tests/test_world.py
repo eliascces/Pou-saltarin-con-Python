@@ -20,3 +20,9 @@ class WorldTest(unittest.TestCase):
 
     def test_rejects_impossible_rise(self):
         self.assertFalse(reachable(Platform(0, 520, 300), Platform(396, 365, 250)))
+
+    def test_opening_is_fixed_and_wider_than_late_terrain(self):
+        world = World(0)
+        world.cover(12000)
+        self.assertEqual([(p.x, p.y) for p in world.platforms[:3]], [(0, 515), (475, 487), (825, 507)])
+        self.assertGreater(world.platforms[0].width, world.platforms[-1].width)
