@@ -22,3 +22,9 @@ class LifecycleTest(unittest.TestCase):
         run.player.y = FALL_LIMIT + 1
         run.advance(0, False, False, STEP)
         self.assertEqual(run.reason, "fall")
+
+    def test_restart_reframes_from_beginning(self):
+        first = new_game(2)
+        first.camera = 800
+        first.player.x = 1150
+        self.assertEqual(new_game(2).camera, 0.0)
