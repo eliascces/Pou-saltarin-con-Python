@@ -2,6 +2,7 @@ from dataclasses import dataclass, field
 
 from .camera import follow, framing
 from .config import BACKTRACK, FALL_LIMIT, WIDTH
+from .entities import touches
 from .player import Player
 from .world import World
 
@@ -27,6 +28,13 @@ class Game:
         self.world.trim(self.furthest - BACKTRACK - 250)
         self.player.vertical(jump, held, seconds, self.world.platforms)
         self.camera = follow(self.camera, framing(self.player), seconds)
+        remaining = []
+        for crystal in self.world.crystals:
+            if touches(self.player, crystal.x - 8, crystal.y - 10, 16, 20):
+                self.shards += 1
+            else:
+                remaining.append(crystal)
+        self.world.crystals = remaining
         if self.player.y > FALL_LIMIT:
             self.reason = "fall"
 

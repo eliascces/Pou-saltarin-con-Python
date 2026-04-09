@@ -8,6 +8,9 @@ def play(surface, game):
     for platform in game.world.platforms:
         if platform.x < game.camera + WIDTH and platform.right > game.camera:
             pygame.draw.rect(surface, "#47625e", (platform.x - game.camera, platform.y, platform.width, platform.height))
+    for crystal in game.world.crystals:
+        x, y = round(crystal.x - game.camera), crystal.y
+        pygame.draw.polygon(surface, "#f7d368", [(x,y-9),(x+7,y),(x,y+9),(x-7,y)])
     p = game.player
     x, y, width, height = p.drawing_box()
     pygame.draw.rect(surface, "#f2d778", (x - round(game.camera), y, width, height))

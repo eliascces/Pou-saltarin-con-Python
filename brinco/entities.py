@@ -5,3 +5,7 @@ from dataclasses import dataclass
 class Crystal:
     x: int
     y: int
+
+def touches(player, x, y, width, height):
+    return (player.x < x + width and player.x + player.width > x
+            and player.y < y + height and player.y + player.height > y)
