@@ -3,6 +3,7 @@ from math import sqrt
 from random import Random
 
 from .config import FLOOR, GRAVITY, JUMP_SPEED, RUN_SPEED
+from .entities import Crystal
 
 
 @dataclass(frozen=True)
@@ -27,7 +28,10 @@ class World:
         Platform(475, FLOOR - 28, 256),
         Platform(825, FLOOR - 8, 250),
     ])
-    crystals: list = field(default_factory=list)
+    crystals: list[Crystal] = field(default_factory=lambda: [
+        Crystal(223, FLOOR - 25), Crystal(546, FLOOR - 54), Crystal(593, FLOOR - 54),
+        Crystal(914, FLOOR - 34),
+    ])
     hazards: list = field(default_factory=list)
 
     def __post_init__(self):
@@ -39,6 +43,8 @@ class World:
         candidates = [tile for part in patterns if reachable(origin, tile := part.after(origin))]
         target = self.random.choice(candidates) if candidates else Span(79, 0, 264).after(origin)
         self.platforms.append(target)
+        for offset in (63, 91, 119):
+            self.crystals.append(Crystal(target.x + offset, target.y - 25))
         self.index += 1
         return True
 
