@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from math import sin
 
 
 @dataclass(frozen=True)
@@ -19,4 +20,4 @@ class Hazard:
     height: int = 24
 
     def x_at(self, elapsed):
-        return self.anchor
+        return self.anchor + sin(elapsed * 1.8 + self.anchor * .013) * 16 if self.kind == "scout" else self.anchor
