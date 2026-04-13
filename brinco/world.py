@@ -3,7 +3,7 @@ from math import sqrt
 from random import Random
 
 from .config import FLOOR, GRAVITY, JUMP_SPEED, RUN_SPEED
-from .entities import Crystal
+from .entities import Crystal, Hazard
 
 
 @dataclass(frozen=True)
@@ -32,7 +32,7 @@ class World:
         Crystal(223, FLOOR - 25), Crystal(546, FLOOR - 54), Crystal(593, FLOOR - 54),
         Crystal(914, FLOOR - 34),
     ])
-    hazards: list = field(default_factory=list)
+    hazards: list[Hazard] = field(default_factory=list)
 
     def __post_init__(self):
         self.random = Random(self.seed)
