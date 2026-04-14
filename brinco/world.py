@@ -45,6 +45,9 @@ class World:
         self.platforms.append(target)
         for offset in (63, 91, 119):
             self.crystals.append(Crystal(target.x + offset, target.y - 25))
+        if self.index >= 4 and self.index % 3 != 0 and target.width >= 210:
+            kind = "scout" if self.index >= 8 and self.index % 2 else "spike"
+            self.hazards.append(Hazard(target.x + target.width - 81, target.y - 24, kind))
         self.index += 1
         return True
 
