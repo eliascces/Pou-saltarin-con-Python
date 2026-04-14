@@ -20,6 +20,8 @@ class Game:
     furthest: float = 0.0
 
     def advance(self, direction, jump, held, seconds):
+        if self.reason:
+            return
         self.elapsed += seconds
         self.world.cover(max(self.camera, self.player.x) + WIDTH + 240)
         self.player.steer(direction, seconds, self.world.platforms)
@@ -35,7 +37,10 @@ class Game:
             else:
                 remaining.append(crystal)
         self.world.crystals = remaining
-        if self.player.y > FALL_LIMIT:
+        if any(touches(self.player, danger.x_at(self.elapsed), danger.y, danger.width, danger.height)
+               for danger in self.world.hazards):
+            self.reason = "hazard"
+        elif self.player.y > FALL_LIMIT:
             self.reason = "fall"
 
 def new_game(seed):

@@ -53,6 +53,8 @@ class World:
 
     def trim(self, left):
         self.platforms = [tile for tile in self.platforms if tile.right >= left]
+        self.crystals = [item for item in self.crystals if item.x >= left]
+        self.hazards = [item for item in self.hazards if item.anchor + item.width >= left]
 
     def cover(self, right):
         while self.platforms[-1].right < right and self.append_one():
