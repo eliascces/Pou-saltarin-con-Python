@@ -19,6 +19,10 @@ class Game:
     elapsed: float = 0.0
     furthest: float = 0.0
 
+    @property
+    def score(self):
+        return self.distance, self.shards
+
     def advance(self, direction, jump, held, seconds):
         if self.reason:
             return

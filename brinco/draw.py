@@ -17,3 +17,7 @@ def play(surface, game):
     p = game.player
     x, y, width, height = p.drawing_box()
     pygame.draw.rect(surface, "#f2d778", (x - round(game.camera), y, width, height))
+
+    distance, shards = game.score
+    font = pygame.font.Font(None, 29)
+    surface.blit(font.render(f"{distance} m   ·   {shards} fragmentos", True, "#f6ead4"), (25, 20))
