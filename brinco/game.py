@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 
 from .camera import follow, framing
-from .config import BACKTRACK, FALL_LIMIT, WIDTH
+from .config import BACKTRACK, FALL_LIMIT, START_X, WIDTH
 from .entities import touches
 from .player import Player
 from .world import World
@@ -26,6 +26,7 @@ class Game:
         self.world.cover(max(self.camera, self.player.x) + WIDTH + 240)
         self.player.steer(direction, seconds, self.world.platforms)
         self.furthest = max(self.furthest, self.player.x)
+        self.distance = max(0, int((self.furthest - START_X) / 10))
         self.player.x = max(self.player.x, self.furthest - BACKTRACK)
         self.world.trim(self.furthest - BACKTRACK - 250)
         self.player.vertical(jump, held, seconds, self.world.platforms)
