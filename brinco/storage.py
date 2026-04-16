@@ -31,3 +31,30 @@ def write_data(path, data):
 
 def save_record(path, result):
     write_data(path, {"distance": result.distance, "shards": result.shards})
+
+def read_data(path):
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError):
+        return {}
+    return value if isinstance(value, dict) else {}
+
+
+def read_record(path):
+    data = read_data(path)
+    values = data.get("distance", 0), data.get("shards", 0)
+    if any(type(value) is not int or value < 0 for value in values):
+        return Record()
+    return Record(*values)
+
+
+def update_record(path, score):
+    prior = read_record(path)
+    result = Record(*score)
+    if result <= prior:
+        return prior, False
+    try:
+        save_record(path, result)
+    except OSError:
+        return result, True
+    return result, True

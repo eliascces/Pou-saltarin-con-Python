@@ -5,6 +5,7 @@ import pygame
 from .config import HEIGHT, MAX_FRAME, STEP, WIDTH
 from .draw import play
 from .game import END_LABELS, new_game
+from .storage import data_path, update_record
 
 
 class Screen(Enum):
@@ -46,6 +47,7 @@ def run():
                     remainder -= STEP
                     if game.reason:
                         scene = Screen.RESULT
+                        update_record(data_path(), game.score)
                         remainder = 0.0
                         break
             play(screen, game)
