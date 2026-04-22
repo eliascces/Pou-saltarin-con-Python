@@ -85,7 +85,7 @@ class App:
 
     def render(self, surface):
         if self.scene is Screen.START:
-            start_view(surface, self.game, self.menu())
+            start_view(surface, self.game, self.menu(), self.focus)
         else:
             play(surface, self.game)
 
