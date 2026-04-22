@@ -1,11 +1,13 @@
 from enum import Enum
+from random import SystemRandom
 
 import pygame
 
 from .config import HEIGHT, MAX_FRAME, STEP, WIDTH
 from .draw import play
 from .game import END_LABELS, new_game
-from .storage import data_path, update_record
+from .storage import data_path, read_record, update_record
+from .view import start_view
 
 
 class Screen(Enum):
@@ -15,48 +17,99 @@ class Screen(Enum):
     RESULT = "resultados"
 
 
+class App:
+    def __init__(self, progress=None, seed=None):
+        self.progress = progress if progress is not None else data_path()
+        self.rng = SystemRandom()
+        self.seed = seed
+        self.game = new_game(0)
+        self.scene = Screen.START
+        self.running = True
+        self.focus = 0
+        self.queued_jump = False
+        self.remainder = 0.0
+        self.record = read_record(self.progress)
+        self.new_record = False
+
+    def show(self, scene):
+        self.scene = scene
+        self.focus = 0
+        self.remainder = 0.0
+        self.queued_jump = False
+
+    def start(self):
+        self.game = new_game(self.seed if self.seed is not None else self.rng.getrandbits(32))
+        self.new_record = False
+        self.show(Screen.PLAY)
+
+    def menu(self):
+        if self.scene is Screen.START:
+            return ("Jugar", "Salir")
+        return ()
+
+    def activate(self, action):
+        if action == "Jugar":
+            self.start()
+        elif action == "Salir":
+            self.running = False
+
+    def handle(self, event):
+        if event.type == pygame.QUIT:
+            self.running = False
+        if event.type != pygame.KEYDOWN:
+            return
+        options = self.menu()
+        if options:
+            if event.key in (pygame.K_UP, pygame.K_w):
+                self.focus = (self.focus - 1) % len(options)
+            elif event.key in (pygame.K_DOWN, pygame.K_TAB, pygame.K_s):
+                self.focus = (self.focus + 1) % len(options)
+            elif event.key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE):
+                self.activate(options[self.focus])
+            return
+        if self.scene is Screen.PLAY and event.key in (pygame.K_SPACE, pygame.K_UP, pygame.K_w):
+            self.queued_jump = True
+
+    def update(self, seconds, direction=0, held=False):
+        if self.scene is not Screen.PLAY:
+            return
+        self.remainder += min(MAX_FRAME, max(0, seconds))
+        while self.remainder >= STEP:
+            self.game.advance(direction, self.queued_jump, held, STEP)
+            self.queued_jump = False
+            self.remainder -= STEP
+            if self.game.reason:
+                self.record, self.new_record = update_record(self.progress, self.game.score)
+                self.show(Screen.RESULT)
+                break
+
+    def render(self, surface):
+        if self.scene is Screen.START:
+            start_view(surface, self.game, self.menu())
+        else:
+            play(surface, self.game)
+
+
+def movement(keys):
+    right = keys[pygame.K_RIGHT] or keys[pygame.K_d]
+    left = keys[pygame.K_LEFT] or keys[pygame.K_a]
+    held = keys[pygame.K_SPACE] or keys[pygame.K_UP] or keys[pygame.K_w]
+    return int(right) - int(left), held
+
+
 def run():
     pygame.init()
     try:
         screen = pygame.display.set_mode((WIDTH, HEIGHT))
         pygame.display.set_caption("Brinco Mineral")
         clock = pygame.time.Clock()
-        game = new_game(1)
-        scene = Screen.START
-        live = True
-        remainder = 0.0
-        queued_jump = False
-        while live:
-            seconds = min(clock.tick(60) / 1000, MAX_FRAME)
+        app = App()
+        while app.running:
+            seconds = clock.tick(60) / 1000
             for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    live = False
-                if event.type == pygame.KEYDOWN and event.key == pygame.K_RETURN:
-                    if scene in (Screen.START, Screen.RESULT):
-                        game = new_game(1)
-                        scene = Screen.PLAY
-                if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE and scene is Screen.PLAY:
-                    queued_jump = True
-            keys = pygame.key.get_pressed()
-            direction = int(keys[pygame.K_RIGHT]) - int(keys[pygame.K_LEFT])
-            if scene is Screen.PLAY:
-                remainder += seconds
-                while remainder >= STEP:
-                    game.advance(direction, queued_jump, bool(keys[pygame.K_SPACE]), STEP)
-                    queued_jump = False
-                    remainder -= STEP
-                    if game.reason:
-                        scene = Screen.RESULT
-                        update_record(data_path(), game.score)
-                        remainder = 0.0
-                        break
-            play(screen, game)
-            if scene is Screen.START:
-                font = pygame.font.Font(None, 42)
-                screen.blit(font.render("Brinco Mineral · Enter para jugar", True, "#f6ead4"), (48, 64))
-            if scene is Screen.RESULT:
-                font = pygame.font.Font(None, 42)
-                screen.blit(font.render(END_LABELS[game.reason], True, "#f6ead4"), (48, 62))
+                app.handle(event)
+            app.update(seconds, *movement(pygame.key.get_pressed()))
+            app.render(screen)
             pygame.display.flip()
     finally:
         pygame.quit()
