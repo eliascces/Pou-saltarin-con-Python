@@ -1,6 +1,7 @@
 import pygame
 
 from .config import WIDTH
+from .theme import GOLD, INK, MUTED, TEAL, text
 
 
 def play(surface, game):
@@ -18,6 +19,12 @@ def play(surface, game):
     x, y, width, height = p.drawing_box()
     pygame.draw.rect(surface, "#f2d778", (x - round(game.camera), y, width, height))
 
+    hud(surface, game)
+
+
+def hud(surface, game):
     distance, shards = game.score
-    font = pygame.font.Font(None, 29)
-    surface.blit(font.render(f"{distance} m   ·   {shards} fragmentos", True, "#f6ead4"), (25, 20))
+    text(surface, "DISTANCIA", 30, 21, 15, MUTED)
+    text(surface, f"{distance} m", 29, 37, 37, INK, "barlow")
+    text(surface, "FRAGMENTOS", WIDTH - 167, 21, 15, MUTED)
+    text(surface, str(shards), WIDTH - 167, 37, 37, TEAL, "barlow")
