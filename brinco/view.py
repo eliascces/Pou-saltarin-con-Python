@@ -11,6 +11,7 @@ def start_view(surface, game, options, focus):
     text(surface, "Salta por la cantera y recoge fragmentos.", 72, 316, 23, MUTED)
 
     buttons(surface, options, focus, 72, 380)
+    keys_help(surface)
 
 
 def buttons(surface, labels, focus, x, y, width=250):
@@ -24,3 +25,6 @@ def buttons(surface, labels, focus, x, y, width=250):
             edge = box.right - 16
             cy = box.centery
             pygame.draw.lines(surface, BACK, False, [(edge-6, cy-5), (edge-1, cy), (edge-6, cy+5)], 2)
+
+def keys_help(surface, y=541):
+    text(surface, "Mover  ←  →    /    Saltar  Espacio    /    Pausa  Esc", 72, y, 19, MUTED)
