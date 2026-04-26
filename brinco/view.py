@@ -28,3 +28,15 @@ def buttons(surface, labels, focus, x, y, width=250):
 
 def keys_help(surface, y=541):
     text(surface, "Mover  ←  →    /    Saltar  Espacio    /    Pausa  Esc", 72, y, 19, MUTED)
+
+def shade(surface):
+    overlay = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
+    overlay.fill((12, 22, 25, 200))
+    surface.blit(overlay, (0, 0))
+
+
+def pause_view(surface, options, focus):
+    shade(surface)
+    text(surface, "Pausa", 364, 161, 84, INK, "barlow")
+    text(surface, "Tu posición queda guardada en esta partida.", 366, 257, 20, MUTED)
+    buttons(surface, options, focus, 366, 323)

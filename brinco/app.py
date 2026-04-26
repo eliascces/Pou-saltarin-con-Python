@@ -7,7 +7,7 @@ from .config import HEIGHT, MAX_FRAME, STEP, WIDTH
 from .draw import play
 from .game import END_LABELS, new_game
 from .storage import data_path, read_record, update_record
-from .view import start_view
+from .view import pause_view, start_view
 
 
 class Screen(Enum):
@@ -45,6 +45,8 @@ class App:
     def menu(self):
         if self.scene is Screen.START:
             return ("Jugar", "Salir")
+        if self.scene is Screen.PAUSE:
+            return ("Reanudar", "Volver al inicio")
         return ()
 
     def activate(self, action):
@@ -88,6 +90,8 @@ class App:
             start_view(surface, self.game, self.menu(), self.focus)
         else:
             play(surface, self.game)
+            if self.scene is Screen.PAUSE:
+                pause_view(surface, self.menu(), self.focus)
 
 
 def movement(keys):
