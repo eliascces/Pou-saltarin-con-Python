@@ -47,10 +47,12 @@ class App:
             return ("Jugar", "Salir")
         if self.scene is Screen.PAUSE:
             return ("Reanudar", "Volver al inicio")
+        if self.scene is Screen.RESULT:
+            return ("Reintentar", "Volver al inicio")
         return ()
 
     def activate(self, action):
-        if action == "Jugar":
+        if action in ("Jugar", "Reintentar"):
             self.start()
         elif action == "Reanudar":
             self.show(Screen.PLAY)
@@ -68,6 +70,9 @@ class App:
             return
         if event.key == pygame.K_ESCAPE and self.scene in (Screen.PLAY, Screen.PAUSE):
             self.show(Screen.PAUSE if self.scene is Screen.PLAY else Screen.PLAY)
+            return
+        if self.scene is Screen.RESULT and event.key == pygame.K_r:
+            self.start()
             return
         options = self.menu()
         if options:
