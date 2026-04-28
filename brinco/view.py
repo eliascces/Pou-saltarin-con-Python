@@ -40,3 +40,14 @@ def pause_view(surface, options, focus):
     text(surface, "Pausa", 364, 161, 84, INK, "barlow")
     text(surface, "Tu posición queda guardada en esta partida.", 366, 257, 20, MUTED)
     buttons(surface, options, focus, 366, 323)
+
+def result_view(surface, game, record, new_record, options, focus):
+    from .game import END_LABELS
+
+    shade(surface)
+    text(surface, "Fin del recorrido", 294, 104, 75, INK, "barlow")
+    text(surface, END_LABELS.get(game.reason, ""), 302, 205, 24, MUTED)
+    text(surface, f"{game.distance} m", 302, 235, 61, GOLD, "barlow")
+    text(surface, f"{game.shards} fragmentos", 508, 250, 28, TEAL)
+    text(surface, "Nuevo récord" if new_record else f"Récord personal  {record.distance} m", 304, 304, 21, INK)
+    buttons(surface, options, focus, 302, 365)
