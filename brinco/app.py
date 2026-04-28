@@ -62,6 +62,8 @@ class App:
     def handle(self, event):
         if event.type == pygame.QUIT:
             self.running = False
+        if event.type == pygame.WINDOWFOCUSLOST and self.scene is Screen.PLAY:
+            self.show(Screen.PAUSE)
         if event.type != pygame.KEYDOWN:
             return
         if event.key == pygame.K_ESCAPE and self.scene in (Screen.PLAY, Screen.PAUSE):
