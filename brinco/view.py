@@ -51,3 +51,4 @@ def result_view(surface, game, record, new_record, options, focus):
     text(surface, f"{game.shards} fragmentos", 508, 250, 28, TEAL)
     text(surface, "Nuevo récord" if new_record else f"Récord personal  {record.distance} m", 304, 304, 21, INK)
     buttons(surface, options, focus, 302, 365)
+    text(surface, "R  Reintentar", 304, 488, 18, MUTED)
