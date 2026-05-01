@@ -7,7 +7,7 @@ from .config import HEIGHT, MAX_FRAME, STEP, WIDTH
 from .draw import play
 from .game import END_LABELS, new_game
 from .storage import data_path, read_record, update_record
-from .view import pause_view, result_view, start_view
+from .view import pause_view, result_view, start_view, viewport
 
 
 class Screen(Enum):
@@ -132,7 +132,9 @@ def run():
             app.update(seconds, *movement(pygame.key.get_pressed()))
             app.render(frame)
             screen = pygame.display.get_surface()
-            screen.blit(pygame.transform.smoothscale(frame, screen.get_size()), (0, 0))
+            area = viewport(screen.get_size())
+            screen.fill("#0d161c")
+            screen.blit(frame if area.size == frame.get_size() else pygame.transform.smoothscale(frame, area.size), area)
             pygame.display.flip()
     finally:
         pygame.quit()

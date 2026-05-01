@@ -52,3 +52,8 @@ def result_view(surface, game, record, new_record, options, focus):
     text(surface, "Nuevo récord" if new_record else f"Récord personal  {record.distance} m", 304, 304, 21, INK)
     buttons(surface, options, focus, 302, 365)
     text(surface, "R  Reintentar", 304, 488, 18, MUTED)
+
+def viewport(size):
+    scale = min(size[0] / WIDTH, size[1] / HEIGHT)
+    width, height = max(1, round(WIDTH * scale)), max(1, round(HEIGHT * scale))
+    return pygame.Rect((size[0] - width) // 2, (size[1] - height) // 2, width, height)
