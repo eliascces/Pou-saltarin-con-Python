@@ -120,7 +120,8 @@ def movement(keys):
 def run():
     pygame.init()
     try:
-        screen = pygame.display.set_mode((WIDTH, HEIGHT))
+        screen = pygame.display.set_mode((WIDTH, HEIGHT), pygame.RESIZABLE)
+        frame = pygame.Surface((WIDTH, HEIGHT)).convert()
         pygame.display.set_caption("Brinco Mineral")
         clock = pygame.time.Clock()
         app = App()
@@ -129,7 +130,9 @@ def run():
             for event in pygame.event.get():
                 app.handle(event)
             app.update(seconds, *movement(pygame.key.get_pressed()))
-            app.render(screen)
+            app.render(frame)
+            screen = pygame.display.get_surface()
+            screen.blit(pygame.transform.smoothscale(frame, screen.get_size()), (0, 0))
             pygame.display.flip()
     finally:
         pygame.quit()
