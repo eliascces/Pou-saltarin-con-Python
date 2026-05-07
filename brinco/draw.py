@@ -1,5 +1,6 @@
 import pygame
 
+from .art import geode
 from .config import WIDTH
 from .theme import GOLD, INK, MUTED, TEAL, text
 
@@ -17,7 +18,7 @@ def play(surface, game):
         pygame.draw.rect(surface, "#ec785b", (x, y, danger.width, danger.height))
     p = game.player
     x, y, width, height = p.drawing_box()
-    pygame.draw.rect(surface, "#f2d778", (x - round(game.camera), y, width, height))
+    geode(surface, x - round(game.camera), y, width, height, p.facing)
 
     hud(surface, game)
 

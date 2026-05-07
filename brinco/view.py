@@ -1,11 +1,13 @@
 import pygame
 
+from .art import geode
 from .config import HEIGHT, WIDTH
 from .theme import BACK, GOLD, INK, LINE, MUTED, PANEL, REST, TEAL, text
 
 
 def start_view(surface, game, options, focus):
     surface.fill(BACK)
+    geode(surface, 622, 171, 252, 270)
     text(surface, "BRINCO", 66, 86, 103, INK, "barlow")
     text(surface, "MINERAL", 63, 174, 114, GOLD, "barlow")
     text(surface, "Cruza la cantera y reúne sus fragmentos.", 72, 312, 23, MUTED)
