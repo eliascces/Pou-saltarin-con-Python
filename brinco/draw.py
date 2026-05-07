@@ -29,4 +29,4 @@ def hud(surface, game):
     text(surface, "FRAGMENTOS", WIDTH - 167, 21, 15, MUTED)
     text(surface, str(shards), WIDTH - 167, 37, 37, TEAL, "barlow")
     pygame.draw.line(surface, "#658181", (29, 87), (WIDTH - 29, 87))
-    text(surface, "Esc  Pausa", WIDTH - 167, 94, 16, MUTED)
+    text(surface, "Esc  Pausa", WIDTH - 167, 94, 18, MUTED)
