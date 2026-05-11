@@ -27,3 +27,17 @@ def geode(surface, x, y, width, height, facing=1):
     radius = max(1, round(width * .035))
     for offset in (-.065,.075):
         pygame.draw.circle(surface, "#193738", (round(x + (eye_x + offset) * width), round(y + .505 * height)), radius)
+
+def running_geode(surface, x, y, width, height, player, elapsed, reduced=False):
+    squash = 0.0
+    if not reduced:
+        if player.grounded:
+            squash = .055 * abs(sin(elapsed * 16)) if abs(player.vx) > 20 else .018
+        elif player.vy < 0:
+            squash = -.13
+        elif player.vy > 320:
+            squash = -.07
+    display_width = width * (1 + squash)
+    display_height = height * (1 - squash)
+    geode(surface, x + (width-display_width)/2, y + height-display_height,
+          display_width, display_height, player.facing)
