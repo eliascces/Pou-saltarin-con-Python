@@ -41,3 +41,33 @@ def running_geode(surface, x, y, width, height, player, elapsed, reduced=False):
     display_height = height * (1 - squash)
     geode(surface, x + (width-display_width)/2, y + height-display_height,
           display_width, display_height, player.facing)
+
+def rock_platform(surface, x, y, width, height, seed):
+    # The continuous top edge marks the collision surface.
+    outline = [(x,y),(x+width,y),(x+width,y+height-16),(x+width-12,y+height),
+               (x+21,y+height+14),(x,y+height-5)]
+    pygame.draw.polygon(surface, "#273a42", outline)
+    rng = Random(seed * 77)
+    scales = ("#2c4449", "#344d50", "#40585a", "#31454c")
+    for offset in range(0, width, 36):
+        end = min(width, offset + rng.randint(29,54))
+        sx, ex = x + offset, x + end
+        if sx > WIDTH or ex < 0:
+            continue
+        dip = rng.randint(32,79)
+        pygame.draw.polygon(surface, rng.choice(scales), [(sx,y+8),(ex,y+7),(ex-8,y+dip),(sx+6,y+height-12)])
+        pygame.draw.line(surface, "#526966", (sx+5,y+15), (ex-4,y+18), 2)
+    pygame.draw.line(surface, "#a5b9a1", (x,y+1), (x+width-1,y+1), 3)
+    pygame.draw.line(surface, "#6b8a78", (x,y+5), (x+width-1,y+5), 2)
+
+
+def danger_shape(surface, danger, x, y):
+    if danger.kind == "scout":
+        points = [(x,y+11),(x+7,y),(x+23,y),(x+30,y+11),(x+23,y+24),(x+7,y+24)]
+        pygame.draw.polygon(surface, "#ed896d", points)
+        pygame.draw.polygon(surface, "#824a44", [(x+2,y+12),(x+28,y+12),(x+22,y+22),(x+8,y+22)])
+        pygame.draw.line(surface, "#fee1b1", (x+10,y+10),(x+20,y+10), 2)
+    else:
+        teeth = [(x,y+24),(x+6,y+4),(x+12,y+15),(x+18,y),(x+23,y+15),(x+28,y+6),(x+30,y+24)]
+        pygame.draw.polygon(surface, "#ed896d", teeth)
+        pygame.draw.lines(surface, "#ffd3a2", False, teeth[:-1], 2)
