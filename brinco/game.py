@@ -18,6 +18,7 @@ class Game:
     reason: str | None = None
     elapsed: float = 0.0
     furthest: float = 0.0
+    collected_at: float = -1.0
 
     @property
     def score(self):
@@ -39,6 +40,7 @@ class Game:
         for crystal in self.world.crystals:
             if touches(self.player, crystal.x - 8, crystal.y - 10, 16, 20):
                 self.shards += 1
+                self.collected_at = self.elapsed
             else:
                 remaining.append(crystal)
         self.world.crystals = remaining

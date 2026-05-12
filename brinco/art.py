@@ -122,3 +122,9 @@ def quarry(surface, camera=0, reduced=False, hero=False):
         pygame.draw.polygon(surface, "#507166", [(585,450),(632,435),(869,435),(920,453),(890,474),(623,474)])
         for x, y, radius in [(579,339,7),(880,203,8),(910,365,6),(702,140,4),(618,407,3)]:
             pygame.draw.polygon(surface, "#9fdac1", [(x,y-radius),(x+radius//2,y),(x,y+radius),(x-radius//2,y)])
+
+def chip(surface, x, y, elapsed, phase, reduced=False):
+    drift = 0 if reduced else round(sin(elapsed * 4 + phase) * 2.8)
+    y += drift
+    pygame.draw.polygon(surface, "#eebc66", [(x,y-10),(x+7,y-2),(x+4,y+7),(x,y+10),(x-7,y+1),(x-4,y-6)])
+    pygame.draw.polygon(surface, "#ffe1a3", [(x,y-10),(x+7,y-2),(x,y+1),(x-4,y-6)])
