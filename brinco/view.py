@@ -1,12 +1,12 @@
 import pygame
 
-from .art import geode
+from .art import geode, quarry
 from .config import HEIGHT, WIDTH
 from .theme import BACK, GOLD, INK, LINE, MUTED, PANEL, REST, TEAL, text
 
 
 def start_view(surface, game, options, focus):
-    surface.fill(BACK)
+    quarry(surface, hero=True)
     geode(surface, 622, 171, 252, 270)
     text(surface, "BRINCO", 66, 86, 103, INK, "barlow")
     text(surface, "MINERAL", 63, 174, 114, GOLD, "barlow")

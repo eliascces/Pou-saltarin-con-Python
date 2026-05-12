@@ -71,3 +71,54 @@ def danger_shape(surface, danger, x, y):
         teeth = [(x,y+24),(x+6,y+4),(x+12,y+15),(x+18,y),(x+23,y+15),(x+28,y+6),(x+30,y+24)]
         pygame.draw.polygon(surface, "#ed896d", teeth)
         pygame.draw.lines(surface, "#ffd3a2", False, teeth[:-1], 2)
+
+@lru_cache(maxsize=1)
+def atmosphere():
+    surface = pygame.Surface((WIDTH, HEIGHT)).convert()
+    top, bottom = (17, 30, 39), (43, 70, 66)
+    for y in range(HEIGHT):
+        t = y / HEIGHT
+        shade = tuple(round(a + (b-a) * t) for a,b in zip(top,bottom))
+        pygame.draw.line(surface, shade, (0,y), (WIDTH,y))
+    return surface
+
+
+def quarry(surface, camera=0, reduced=False, hero=False):
+    surface.blit(atmosphere(), (0,0))
+    if hero:
+        pygame.draw.circle(surface, "#203d43", (755,326), 226)
+        pygame.draw.circle(surface, "#28484a", (755,326), 190)
+        pygame.draw.arc(surface, "#57736a", (523,94,464,464), .13, 5.97, 1)
+        pygame.draw.arc(surface, "#456057", (550,121,410,410), .72, 5.25, 1)
+    offset = 0 if reduced else camera
+    strata = [
+        (380, ".09", "#233d43", 17, [20,64,41,130,54,78,105,53,124,39,109]),
+        (441, ".18", "#2b484b", 31, [6,57,112,22,61,135,51,142,36,84,69]),
+        (520, ".32", "#345346", 43, [17,99,48,121,63,75,39,92,34,62,27]),
+    ]
+    for base, ratio, color, seed, heights in strata:
+        slide = int(offset * float(ratio)) % 1000
+        for repeat in (-1000,0,1000):
+            left = repeat - slide
+            row = [(left + i * 100, base-h) for i, h in enumerate(heights)]
+            pygame.draw.polygon(surface, color, [*row,(left+1000,HEIGHT),(left,HEIGHT)])
+            for index, ((x0,y0),(x1,y1)) in enumerate(zip(row,row[1:])):
+                if index % 2 == 0:
+                    rgb = pygame.Color(color)
+                    pale = (rgb.r+4,rgb.g+7,rgb.b+5)
+                    pygame.draw.polygon(surface, pale, [(x0,y0),(x1,y1),(x1+48,base+47),(x0+40,base+10)])
+    rng = Random(29)
+    for _ in range(115):
+        x = rng.randrange(WIDTH)
+        y = rng.randrange(130, 478)
+        pygame.draw.circle(surface, rng.choice(("#54736e","#4e6761","#324d4d")), (x,y), rng.choice((1,1,2)))
+    if hero:
+        left = pygame.Surface((WIDTH,HEIGHT), pygame.SRCALPHA)
+        for x in range(0, 640, 4):
+            alpha = round(226 * (1 - (x/640)**2))
+            pygame.draw.rect(left, (14,24,29,alpha), (x,0,4,HEIGHT))
+        surface.blit(left, (0,0))
+        pygame.draw.ellipse(surface, "#16262b", (600,438,307,43))
+        pygame.draw.polygon(surface, "#507166", [(585,450),(632,435),(869,435),(920,453),(890,474),(623,474)])
+        for x, y, radius in [(579,339,7),(880,203,8),(910,365,6),(702,140,4),(618,407,3)]:
+            pygame.draw.polygon(surface, "#9fdac1", [(x,y-radius),(x+radius//2,y),(x,y+radius),(x-radius//2,y)])

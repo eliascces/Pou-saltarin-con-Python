@@ -1,12 +1,12 @@
 import pygame
 
-from .art import danger_shape, rock_platform, running_geode
+from .art import danger_shape, quarry, rock_platform, running_geode
 from .config import WIDTH
 from .theme import GOLD, INK, MUTED, TEAL, text
 
 
 def play(surface, game):
-    surface.fill("#17292e")
+    quarry(surface, game.camera)
     for platform in game.world.platforms:
         if platform.x < game.camera + WIDTH and platform.right > game.camera:
             rock_platform(surface, round(platform.x - game.camera), platform.y, platform.width, platform.height, platform.x)
