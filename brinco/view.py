@@ -40,7 +40,7 @@ def shade(surface):
 def pause_view(surface, options, focus):
     shade(surface)
     text(surface, "Pausa", 364, 161, 84, INK, "barlow")
-    text(surface, "Tu posición queda guardada en esta partida.", 366, 257, 20, MUTED)
+    text(surface, "Tu posición se conserva en esta partida.", 366, 257, 20, MUTED)
     buttons(surface, options, focus, 366, 323)
 
 def result_view(surface, game, record, new_record, options, focus):
@@ -59,3 +59,9 @@ def viewport(size):
     scale = min(size[0] / WIDTH, size[1] / HEIGHT)
     width, height = max(1, round(WIDTH * scale)), max(1, round(HEIGHT * scale))
     return pygame.Rect((size[0] - width) // 2, (size[1] - height) // 2, width, height)
+
+def settings_view(surface, options, focus):
+    quarry(surface, hero=True, reduced=True)
+    text(surface, "Ajustes", 71, 105, 90, INK, "barlow")
+    text(surface, "Adapta el movimiento y el sonido.", 74, 231, 24, MUTED)
+    buttons(surface, options, focus, 74, 291, 332)

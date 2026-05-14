@@ -5,20 +5,20 @@ from .config import WIDTH
 from .theme import GOLD, INK, MUTED, TEAL, text
 
 
-def play(surface, game):
-    quarry(surface, game.camera)
+def play(surface, game, reduced=False):
+    quarry(surface, game.camera, reduced)
     for platform in game.world.platforms:
         if platform.x < game.camera + WIDTH and platform.right > game.camera:
             rock_platform(surface, round(platform.x - game.camera), platform.y, platform.width, platform.height, platform.x)
     for crystal in game.world.crystals:
         x, y = round(crystal.x - game.camera), crystal.y
-        chip(surface, x, y, game.elapsed, crystal.x * .016)
+        chip(surface, x, y, game.elapsed, crystal.x * .016, reduced)
     for danger in game.world.hazards:
         x, y = round(danger.x_at(game.elapsed) - game.camera), danger.y
         danger_shape(surface, danger, x, y)
     p = game.player
     x, y, width, height = p.drawing_box()
-    running_geode(surface, x - round(game.camera), y, width, height, p, game.elapsed)
+    running_geode(surface, x - round(game.camera), y, width, height, p, game.elapsed, reduced)
 
     hud(surface, game)
 

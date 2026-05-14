@@ -6,8 +6,9 @@ import pygame
 from .config import HEIGHT, MAX_FRAME, STEP, WIDTH
 from .draw import play
 from .game import END_LABELS, new_game
+from .settings import Settings
 from .storage import data_path, read_record, update_record
-from .view import pause_view, result_view, start_view, viewport
+from .view import pause_view, result_view, settings_view, start_view, viewport
 
 
 class Screen(Enum):
@@ -15,6 +16,7 @@ class Screen(Enum):
     PLAY = "partida"
     PAUSE = "pausa"
     RESULT = "resultados"
+    SETTINGS = "ajustes"
 
 
 class App:
@@ -22,6 +24,8 @@ class App:
         self.progress = progress if progress is not None else data_path()
         self.rng = SystemRandom()
         self.seed = seed
+        self.settings = Settings()
+        self.return_to = Screen.START
         self.game = new_game(0)
         self.scene = Screen.START
         self.running = True
@@ -44,14 +48,29 @@ class App:
 
     def menu(self):
         if self.scene is Screen.START:
-            return ("Jugar", "Salir")
+            return ("Jugar", "Ajustes", "Salir")
         if self.scene is Screen.PAUSE:
-            return ("Reanudar", "Volver al inicio")
+            return ("Reanudar", "Ajustes", "Volver al inicio")
         if self.scene is Screen.RESULT:
             return ("Reintentar", "Volver al inicio")
+        if self.scene is Screen.SETTINGS:
+            return (self.motion_label(), "Volver")
         return ()
 
+    def motion_label(self):
+        return "Movimiento reducido  " + ("Sí" if self.settings.reduced else "No")
+
     def activate(self, action):
+        if action == "Ajustes":
+            self.return_to = self.scene
+            self.show(Screen.SETTINGS)
+            return
+        if action == "Volver":
+            self.show(self.return_to)
+            return
+        if action == self.motion_label():
+            self.settings.reduced = not self.settings.reduced
+            return
         if action in ("Jugar", "Reintentar"):
             self.start()
         elif action == "Reanudar":
@@ -102,8 +121,10 @@ class App:
     def render(self, surface):
         if self.scene is Screen.START:
             start_view(surface, self.game, self.menu(), self.focus)
+        elif self.scene is Screen.SETTINGS:
+            settings_view(surface, self.menu(), self.focus)
         else:
-            play(surface, self.game)
+            play(surface, self.game, self.settings.reduced)
             if self.scene is Screen.PAUSE:
                 pause_view(surface, self.menu(), self.focus)
             elif self.scene is Screen.RESULT:
