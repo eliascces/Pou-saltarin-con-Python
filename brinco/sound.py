@@ -20,7 +20,10 @@ def tone(start, end, duration):
 
 class Sound:
     def __init__(self):
-        self.sounds = self.load()
+        try:
+            self.sounds = self.load()
+        except pygame.error:
+            self.sounds = {}
 
     def load(self):
         if pygame.mixer.get_init() != (RATE, -16, 1):

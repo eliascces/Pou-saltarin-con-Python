@@ -27,3 +27,12 @@ class ProgressTest(unittest.TestCase):
         self.assertLess(len(world.platforms), 15)
         self.assertLess(len(world.crystals), 50)
         self.assertLess(len(world.hazards), 15)
+
+    def test_preferences_and_record_share_storage(self):
+        from brinco.settings import Settings, read_settings, save_settings
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "record.json"
+            save_settings(path, Settings(True, 40, True))
+            update_record(path, (80, 8))
+            self.assertEqual(read_settings(path), Settings(True, 40, True))
+            self.assertEqual(read_record(path), Record(80, 8))
