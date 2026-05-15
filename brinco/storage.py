@@ -30,7 +30,9 @@ def write_data(path, data):
 
 
 def save_record(path, result):
-    write_data(path, {"distance": result.distance, "shards": result.shards})
+    data = read_data(path)
+    data.update(distance=result.distance, shards=result.shards)
+    write_data(path, data)
 
 def read_data(path):
     try:

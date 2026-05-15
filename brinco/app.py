@@ -6,7 +6,8 @@ import pygame
 from .config import HEIGHT, MAX_FRAME, STEP, WIDTH
 from .draw import play
 from .game import END_LABELS, new_game
-from .settings import Settings
+from .settings import read_settings, save_settings
+from .sound import RATE, Sound
 from .storage import data_path, read_record, update_record
 from .view import pause_view, result_view, settings_view, start_view, viewport
 
@@ -24,7 +25,8 @@ class App:
         self.progress = progress if progress is not None else data_path()
         self.rng = SystemRandom()
         self.seed = seed
-        self.settings = Settings()
+        self.settings = read_settings(self.progress)
+        self.sound = Sound()
         self.return_to = Screen.START
         self.game = new_game(0)
         self.scene = Screen.START
@@ -54,11 +56,22 @@ class App:
         if self.scene is Screen.RESULT:
             return ("Reintentar", "Volver al inicio")
         if self.scene is Screen.SETTINGS:
-            return (self.motion_label(), "Volver")
+            return (self.motion_label(), self.volume_label(), self.mute_label(), "Volver")
         return ()
 
     def motion_label(self):
         return "Movimiento reducido  " + ("Sí" if self.settings.reduced else "No")
+
+    def volume_label(self):
+        return f"Volumen  {self.settings.volume}%"
+
+    def mute_label(self):
+        return "Silencio  " + ("Sí" if self.settings.muted else "No")
+
+    def volume_by(self, delta):
+        self.settings.volume = max(0, min(100, self.settings.volume + delta))
+        save_settings(self.progress, self.settings)
+        self.sound.play("chip", self.settings)
 
     def activate(self, action):
         if action == "Ajustes":
@@ -70,6 +83,14 @@ class App:
             return
         if action == self.motion_label():
             self.settings.reduced = not self.settings.reduced
+            save_settings(self.progress, self.settings)
+            return
+        if action == self.volume_label():
+            self.volume_by(10 if self.settings.volume < 100 else -100)
+            return
+        if action == self.mute_label():
+            self.settings.muted = not self.settings.muted
+            save_settings(self.progress, self.settings)
             return
         if action in ("Jugar", "Reintentar"):
             self.start()
@@ -93,6 +114,13 @@ class App:
         if self.scene is Screen.RESULT and event.key == pygame.K_r:
             self.start()
             return
+        if self.scene is Screen.SETTINGS:
+            if event.key == pygame.K_ESCAPE:
+                self.show(self.return_to)
+                return
+            if self.focus == 1 and event.key in (pygame.K_LEFT, pygame.K_RIGHT):
+                self.volume_by(10 if event.key == pygame.K_RIGHT else -10)
+                return
         options = self.menu()
         if options:
             if event.key in (pygame.K_UP, pygame.K_w):
@@ -110,10 +138,19 @@ class App:
             return
         self.remainder += min(MAX_FRAME, max(0, seconds))
         while self.remainder >= STEP:
+            grounded = self.game.player.grounded
+            shards = self.game.shards
             self.game.advance(direction, self.queued_jump, held, STEP)
+            if self.game.shards != shards:
+                self.sound.play("chip", self.settings)
+            if grounded and self.game.player.vy < 0:
+                self.sound.play("takeoff", self.settings)
+            elif not grounded and self.game.player.grounded:
+                self.sound.play("land", self.settings)
             self.queued_jump = False
             self.remainder -= STEP
             if self.game.reason:
+                self.sound.play("end", self.settings)
                 self.record, self.new_record = update_record(self.progress, self.game.score)
                 self.show(Screen.RESULT)
                 break
@@ -139,6 +176,7 @@ def movement(keys):
 
 
 def run():
+    pygame.mixer.pre_init(RATE, -16, 1, 256)
     pygame.init()
     try:
         screen = pygame.display.set_mode((WIDTH, HEIGHT), pygame.RESIZABLE)
