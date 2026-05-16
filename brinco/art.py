@@ -57,7 +57,7 @@ def rock_platform(surface, x, y, width, height, seed):
         dip = rng.randint(32,79)
         pygame.draw.polygon(surface, rng.choice(scales), [(sx,y+8),(ex,y+7),(ex-8,y+dip),(sx+6,y+height-12)])
         pygame.draw.line(surface, "#526966", (sx+5,y+15), (ex-4,y+18), 2)
-    pygame.draw.line(surface, "#a5b9a1", (x,y+1), (x+width-1,y+1), 3)
+    pygame.draw.line(surface, "#c2cfad", (x,y+1), (x+width-1,y+1), 3)
     pygame.draw.line(surface, "#6b8a78", (x,y+5), (x+width-1,y+5), 2)
 
 
@@ -70,7 +70,8 @@ def danger_shape(surface, danger, x, y):
     else:
         teeth = [(x,y+24),(x+6,y+4),(x+12,y+15),(x+18,y),(x+23,y+15),(x+28,y+6),(x+30,y+24)]
         pygame.draw.polygon(surface, "#ed896d", teeth)
-        pygame.draw.lines(surface, "#ffd3a2", False, teeth[:-1], 2)
+        pygame.draw.lines(surface, "#ffe0ba", False, teeth[:-1], 2)
+        pygame.draw.line(surface, "#6b3437", (x,y+22), (x+30,y+22), 2)
 
 @lru_cache(maxsize=1)
 def atmosphere():
