@@ -101,7 +101,34 @@ class App:
         elif action == "Salir":
             self.running = False
 
-    def handle(self, event):
+    def menu_origin(self):
+        return {
+            Screen.START: (72,365,250), Screen.PAUSE: (366,323,250),
+            Screen.RESULT: (302,365,250), Screen.SETTINGS: (74,291,332),
+        }.get(self.scene)
+
+    def pointer(self, point, window_size, activate=False):
+        options = self.menu()
+        if not options:
+            return
+        area = viewport(window_size)
+        if not area.collidepoint(point):
+            return
+        x0, y0, width = self.menu_origin()
+        x = (point[0]-area.x) * WIDTH / area.width
+        y = (point[1]-area.y) * HEIGHT / area.height
+        for index, label in enumerate(options):
+            if x0 <= x < x0 + width and y0 + 51*index <= y < y0 + 51*index + 45:
+                self.focus = index
+                if activate:
+                    self.activate(label)
+                return
+
+    def handle(self, event, size=(WIDTH, HEIGHT)):
+        if event.type == pygame.MOUSEMOTION:
+            self.pointer(event.pos, size)
+        if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            self.pointer(event.pos, size, activate=True)
         if event.type == pygame.QUIT:
             self.running = False
         if event.type == pygame.WINDOWFOCUSLOST and self.scene is Screen.PLAY:
@@ -187,7 +214,7 @@ def run():
         while app.running:
             seconds = clock.tick(60) / 1000
             for event in pygame.event.get():
-                app.handle(event)
+                app.handle(event, pygame.display.get_surface().get_size())
             app.update(seconds, *movement(pygame.key.get_pressed()))
             app.render(frame)
             screen = pygame.display.get_surface()

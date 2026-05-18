@@ -65,3 +65,4 @@ def settings_view(surface, options, focus):
     text(surface, "Ajustes", 71, 105, 90, INK, "barlow")
     text(surface, "Adapta el movimiento y el sonido.", 74, 231, 24, MUTED)
     buttons(surface, options, focus, 74, 291, 332)
+    text(surface, "Flechas izquierda y derecha ajustan el volumen.", 74, 523, 18, MUTED)
