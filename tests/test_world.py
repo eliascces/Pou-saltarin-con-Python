@@ -26,3 +26,12 @@ class WorldTest(unittest.TestCase):
         world.cover(12000)
         self.assertEqual([(p.x, p.y) for p in world.platforms[:3]], [(0, 515), (475, 487), (825, 507)])
         self.assertGreater(world.platforms[0].width, world.platforms[-1].width)
+
+    def test_late_trims_preserve_adjacent_platforms(self):
+        world = World(35)
+        for right in range(1000, 150000, 119):
+            world.cover(right)
+            world.trim(right - 1700)
+        self.assertGreaterEqual(world.platforms[-1].right, 149850)
+        self.assertLessEqual(len(world.platforms), 10)
+        self.assertTrue(all(reachable(a, b) for a,b in zip(world.platforms, world.platforms[1:])))
