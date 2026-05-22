@@ -31,5 +31,7 @@ def hud(surface, game):
     text(surface, str(shards), WIDTH - 167, 37, 37, TEAL, "barlow")
     pygame.draw.line(surface, "#658181", (29, 87), (WIDTH - 29, 87))
     text(surface, "Esc  Pausa", WIDTH - 167, 94, 18, MUTED)
-    if 0 <= game.elapsed - game.collected_at < .55:
+    if game.distance < 50 and game.elapsed < 10:
+        text(surface, "Flechas o A/D para moverte    Espacio para saltar", 30, 99, 18, MUTED)
+    if game.shards and 0 <= game.elapsed - game.collected_at < .55:
         text(surface, "+1", WIDTH - 87, 43, 22, GOLD, "barlow")

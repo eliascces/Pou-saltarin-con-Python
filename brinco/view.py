@@ -29,7 +29,7 @@ def buttons(surface, labels, focus, x, y, width=250):
             pygame.draw.lines(surface, BACK, False, [(edge-6, cy-5), (edge-1, cy), (edge-6, cy+5)], 2)
 
 def keys_help(surface, y=541):
-    text(surface, "Mover  ←  →    /    Saltar  Espacio    /    Pausa  Esc", 72, y, 19, MUTED)
+    text(surface, "Mover  Flechas o A/D    /    Saltar  Espacio    /    Pausa  Esc", 72, y, 19, MUTED)
 
 def shade(surface):
     overlay = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
