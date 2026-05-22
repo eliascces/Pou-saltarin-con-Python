@@ -36,3 +36,16 @@ class ProgressTest(unittest.TestCase):
             update_record(path, (80, 8))
             self.assertEqual(read_settings(path), Settings(True, 40, True))
             self.assertEqual(read_record(path), Record(80, 8))
+
+    def test_inaccessible_or_incomplete_data(self):
+        from brinco.settings import Settings, read_settings
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "record.json"
+            path.write_text('{"distance": 15}', encoding="utf-8")
+            self.assertEqual(read_record(path), Record(15))
+            self.assertEqual(read_settings(path), Settings())
+            path.write_text('{"distance": true, "shards": -1}', encoding="utf-8")
+            self.assertEqual(read_record(path), Record())
+            impossible = path / "child.json"
+            self.assertEqual(read_record(impossible), Record())
+            self.assertEqual(update_record(impossible, (1, 0)), (Record(1, 0), True))
