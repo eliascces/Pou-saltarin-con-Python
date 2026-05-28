@@ -25,3 +25,9 @@ Mantén el salto para ganar altura y suéltalo para acortarlo. En Ajustes puedes
 El récord personal y los ajustes se guardan en `%LOCALAPPDATA%\Brinco Mineral\progreso.json` en Windows. En otros sistemas se usa `~/.local/share/Brinco Mineral/progreso.json` si `LOCALAPPDATA` no está definido.
 
 Ejecuta `python -m unittest discover -s tests -v` para probar el motor. Consulta [la guía de primera ronda](docs/primera-ronda.md).
+
+## Capturas
+
+- [Inicio](docs/capturas/inicio.png)
+- [Partida](docs/capturas/partida.png)
+- [Resultados](docs/capturas/resultados.png)
