@@ -11,3 +11,7 @@ Inicio usa una composición asimétrica. La mitad derecha presenta a la geoda y 
 Las capturas del recorrido se revisan en la resolución lógica y en una ventana compacta. La prueba de interacción se hace por teclado.
 
 La línea de apoyo tiene contraste alto frente a la roca. Los pinchos tienen puntas carnosas y los centinelas una silueta hexagonal con visor. Sus formas también se distinguen en escala de grises. El movimiento reducido detiene el desplazamiento decorativo y los pulsos de fragmentos.
+
+## Comprobación final
+
+Se revisaron las capturas de inicio, partida y resultados en 1000 × 620, y la vista de resultados en una ventana de 650 × 445. Se sustituyeron los glifos de flecha ausentes de la tipografía por una indicación de controles legible. La escena de práctica se verificó con salto, fragmentos, pérdida de foco, pausa y reintento.

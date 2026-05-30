@@ -178,7 +178,9 @@ class App:
             self.remainder -= STEP
             if self.game.reason:
                 self.sound.play("end", self.settings)
-                self.record, self.new_record = update_record(self.progress, self.game.score)
+                best, updated = update_record(self.progress, self.game.score)
+                self.new_record = updated and best > self.record
+                self.record = max(self.record, best)
                 self.show(Screen.RESULT)
                 break
 
